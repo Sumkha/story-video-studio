@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101528">
+<meta name="description" content="Mobile-first story to video studio">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./assets/style.css">
+<title>Story Video Studio</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">✦</span><div><b>Story Studio</b><small>Mobile creator</small></div></div>
+  <button class="icon-btn" id="saveBtn" aria-label="Save project">Save</button>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">YOUR STORY. YOUR MOVIE.</p>
+    <h1>Make a story<br><span>come alive.</span></h1>
+    <p class="sub">Plan bilingual 8–10 minute videos, build scenes and prepare assets right from your phone.</p>
+  </section>
+
+  <nav class="tabs" aria-label="Studio sections">
+    <button class="tab active" data-tab="create">Create</button>
+    <button class="tab" data-tab="scenes">Scenes <span id="sceneBadge">0</span></button>
+    <button class="tab" data-tab="export">Export</button>
+  </nav>
+
+  <section id="create" class="view active">
+    <div class="card">
+      <div class="card-title"><span class="step">01</span><div><h2>Story setup</h2><p>Start with an idea or paste a complete story.</p></div></div>
+      <label for="title">Video title</label>
+      <input id="title" maxlength="100" placeholder="Example: Binni and the lost forest">
+      <label for="language">Narration language</label>
+      <select id="language"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="both">Hindi + English versions</option></select>
+      <label for="style">Visual style</label>
+      <div class="choice-grid">
+        <label class="choice"><input type="radio" name="style" value="3D cartoon animation" checked><span>🦆<b>3D Cartoon</b><small>Colourful animated film</small></span></label>
+        <label class="choice"><input type="radio" name="style" value="cinematic realistic"><span>🎬<b>Realistic</b><small>Cinematic live-action look</small></span></label>
+      </div>
+      <label for="duration">Target duration</label>
+      <select id="duration"><option value="8">8 minutes</option><option value="9" selected>9 minutes</option><option value="10">10 minutes</option></select>
+      <label for="characters">Main character description</label>
+      <textarea id="characters" rows="2">Binni: a small friendly yellow duck with an orange beak, big expressive eyes and a tiny blue scarf. Keep the same design in every scene.</textarea>
+      <label for="story">Story / idea</label>
+      <textarea id="story" rows="8" placeholder="Write your story in Hindi or English. For a full 8–10 minute video, aim for a detailed story with a beginning, conflict, adventure and satisfying ending."></textarea>
+      <div class="row between"><small id="wordCount" class="muted">0 words</small><button id="sampleBtn" class="text-btn">Use sample story</button></div>
+      <button id="generateBtn" class="primary full">✦ Build my scene plan</button>
+      <p id="createStatus" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <section id="scenes" class="view">
+    <div class="section-heading"><div><p class="eyebrow">STORYBOARD</p><h2>Your scenes</h2></div><span class="pill" id="sceneTotal">0 scenes</span></div>
+    <p class="muted note">Review narration and prompts. Add your own images for each scene. The scene planner is a local first draft, not an AI-generated script.</p>
+    <div id="sceneList" class="scene-list"><div class="empty">Your storyboard will appear here after you build a scene plan.</div></div>
+  </section>
+
+  <section id="export" class="view">
+    <div class="card">
+      <div class="card-title"><span class="step">03</span><div><h2>Prepare your project</h2><p>Save your storyboard and assets for the next production stage.</p></div></div>
+      <div class="stats"><div><b id="statScenes">0</b><small>Scenes</small></div><div><b id="statWords">0</b><small>Words</small></div><div><b id="statMinutes">9</b><small>Target minutes</small></div></div>
+      <button id="jsonBtn" class="primary full">Download storyboard JSON</button>
+      <button id="textBtn" class="secondary full">Download scene script (.txt)</button>
+      <button id="backupBtn" class="secondary full">Copy project backup</button>
+      <p id="exportStatus" class="status" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>What happens next?</h2>
+      <ol class="next-list">
+        <li><b>Generate artwork</b><small>Connect an image model or upload images yourself.</small></li>
+        <li><b>Create narration</b><small>Use local/device voices for preview, or connect a TTS service for downloadable audio.</small></li>
+        <li><b>Render the movie</b><small>Use a cloud video renderer to combine images, narration, music and subtitles.</small></li>
+        <li><b>Publish on YouTube</b><small>Add a title, thumbnail, description and upload after reviewing the final video.</small></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<div class="bottom-hint">Projects are stored in this browser on this device. Export a backup regularly.</div>
+<div id="toast" class="toast" aria-live="polite"></div>
+<script src="./assets/app.js"></script>
+</body></html>
